@@ -34,15 +34,15 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;paddi
 .navlinks a{color:var(--ink);text-decoration:none}.navlinks a:hover{color:var(--golddark)}
 .btn{display:inline-block;background:var(--gold);color:#141414!important;text-decoration:none;font-weight:700;padding:.75rem 1.25rem;border-radius:999px;border:1px solid var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--ink)}
-.hero{padding:4.5rem 0 3.5rem;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.hero{padding:5rem 0 4rem;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;background:linear-gradient(90deg,rgba(250,246,239,.96) 42%,rgba(250,246,239,.35)),url('hero.jpg') right center/cover no-repeat;border-radius:0 0 28px 28px}
 .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:var(--golddark)}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:.4rem 0 1rem}
-h1{font-size:clamp(3rem,8vw,6rem);font-weight:600;text-transform:lowercase}
+h1{font-size:clamp(3.2rem,8vw,6.2rem);font-weight:700;text-transform:lowercase}h1 .gold{color:var(--gold)}
 h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:600}
 .script{font-family:Parisienne,cursive;color:var(--pink);font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.2}
 .lede{font-size:1.15rem;color:var(--muted);max-width:38rem}
 .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
-.portrait{aspect-ratio:4/5;border:1px solid var(--gold);border-radius:180px 180px 18px 18px;background:radial-gradient(circle at 50% 32%,#fff 0 18%,transparent 19%),linear-gradient(160deg,#fffdf8,#f1e5cf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:2rem;position:relative;overflow:hidden}
+.portrait{aspect-ratio:4/5;position:relative;border:1px solid var(--gold);border-radius:180px 180px 18px 18px;background:radial-gradient(circle at 50% 32%,#fff 0 18%,transparent 19%),linear-gradient(160deg,#fffdf8,#f1e5cf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:2rem;position:relative;overflow:hidden}
 .portrait .initials{font-family:Fraunces,serif;font-size:5rem;color:var(--ink)}
 .portrait small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
 .trail{position:absolute;inset:auto 1rem 1rem auto;opacity:.9}
@@ -65,23 +65,19 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><nav aria-label="Primary">
-<a class="wordmark" href="#top">Stephanie Coombs</a>
-<div class="navlinks"><a href="#story">STORY</a><a href="#chapters">CHAPTERS</a><a href="#beecome">BEECOME</a><a href="#collection">COLLECTION</a><a href="#contact">CONTACT</a><a href="https://beecome.me">BEECOME.ME</a></div>
+<a class="wordmark" href="#top">Stephanie <span style="color:var(--pink)">Coombs</span></a>
+<div class="navlinks"><a href="#story">STORY</a><a href="#chapters">CHAPTERS</a><a href="#beecome">BEECOME</a><a href="#collection">COLLECTION</a><a href="#contact">CONTACT</a><a class="btn" href="https://beecome.me">BEECOME.ME</a></div>
 </nav></div></header>
 <main id="main">
 <div class="wrap hero" id="top">
 <div>
 <p class="eyebrow">Founder &amp; CEO of Beecome · Vineland, New Jersey</p>
-<h1>stephanie coombs.</h1>
+<h1>stephanie<br><span class="gold">coombs</span></h1>
 <p class="script">Beecome what you didn’t know you could bee.</p>
-<p class="lede">14+ years running stores, teams and floors — now building the Career Record so real work comes with proof. LinkedIn shows who you know. Beecome proves what you’ve done.</p>
+<p class="lede">Fifteen years running stores, teams, and floors. Now building the <strong>Career Record</strong> — so real work comes with <strong>proof, not promises.</strong></p>
 <div class="actions"><a class="btn" href="https://beecome.me">Visit beecome.me</a><a class="btn ghost" href="#collection">The Executive Collection</a></div>
 </div>
-<div class="portrait" role="img" aria-label="Portrait placeholder for Stephanie Coombs">
-<span class="initials" aria-hidden="true">SC</span><small>Stephanie Coombs</small><small>Founder · Beecome</small>
-<svg class="trail" width="120" height="70" viewBox="0 0 120 70" aria-hidden="true"><path d="M5 60 C35 15,70 75,100 25" fill="none" stroke="#c89b3c" stroke-width="2" stroke-dasharray="5 6"/><ellipse cx="104" cy="22" rx="9" ry="7" fill="#c89b3c"/><path d="M100 16v12M107 16v12" stroke="#141414" stroke-width="2"/><ellipse cx="103" cy="11" rx="7" ry="4" fill="#fff" opacity=".75"/></svg>
-</div>
-</div>
+<div class="portrait"><img src="hero.jpg" alt="Stephanie Coombs" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></div></div>
 <div class="wrap"><div class="strip"><span>100% founder-owned</span><span>Established 2025</span><span>Live and taking clients</span><span>Proof, not promises</span></div></div>
 
 <section id="story"><div class="wrap">
