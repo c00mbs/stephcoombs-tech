@@ -433,6 +433,19 @@ h2{letter-spacing:-.02em}
 .stat{padding:2.5rem 1.6rem}
 @media(max-width:620px){section{padding:4.8rem 0}.chapter{padding:2.2rem 1.4rem 2.2rem 1.7rem}}
 h2 em,.chapter h3 em,.blush-band .years,blockquote .sig{-webkit-text-fill-color:transparent;text-shadow:none}
+
+/* Premium portraits + depth shine */
+.portrait-band{position:relative;min-height:560px;border-radius:36px;overflow:hidden;margin:3.5rem 0;box-shadow:0 40px 90px rgba(60,38,10,.28),inset 0 1px 0 rgba(255,255,255,.7);background-size:cover;background-position:center 18%}
+.portrait-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,8,.62),rgba(20,14,8,.12) 55%,transparent),linear-gradient(0deg,rgba(20,14,8,.45),transparent 45%)}
+.portrait-band figcaption{position:absolute;z-index:2;left:2.2rem;bottom:2rem;color:#FFF8EC;max-width:26rem}
+.portrait-band figcaption .script{font-family:Parisienne,cursive;font-size:2.6rem;color:#F4E3B2;line-height:1}
+.portrait-band figcaption p{margin:.5rem 0 0;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.chapters-portrait{background-image:url("chapters.svg")}
+.beecome-portrait{background-image:url("beecome-founder.svg");background-position:center 12%;border:1px solid rgba(217,188,122,.5);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(244,227,178,.4)}
+.chapter,.price-row,.card{transition:transform .35s ease,box-shadow .35s ease}
+.chapter:hover,.price-row:hover{transform:translateY(-4px)}
+h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:700px){.portrait-band{min-height:520px;border-radius:28px;background-position:center 8%}.portrait-band figcaption{left:1.3rem;bottom:1.3rem}}
 </style>
 
 </head>
@@ -513,7 +526,7 @@ h2 em,.chapter h3 em,.blush-band .years,blockquote .sig{-webkit-text-fill-color:
     <p class="eyebrow">Story · 2007 — now</p>
     <h2 id="chapters-h">chapters,<br><em>not jobs</em><span class="period">.</span></h2>
     <p class="sub">Every chapter ended up inside the Career Record.</p>
-    <div class="chapter-list">
+    <figure class="portrait-band chapters-portrait" role="img" aria-label="Stephanie Coombs editorial portrait in a cream suit"><figcaption><span class="script">the chapters</span><p>Stephanie Coombs · Founder &amp; CEO</p></figcaption></figure><div class="chapter-list">
       <article class="chapter">
         <div class="when">2007 — 2013</div>
         <div><h3>best <em>buy</em></h3><p class="role">The Education · Computing Supervisor</p></div>
@@ -550,7 +563,7 @@ h2 em,.chapter h3 em,.blush-band .years,blockquote .sig{-webkit-text-fill-color:
     <h2 id="beecome-h">beecome<span class="period">.</span></h2>
     <p class="lede">Beecome is the business. <em>The Career Record is the product.</em></p>
     <p class="support">Upload what you have. It becomes a record that shows its work. LinkedIn shows who you know — Beecome proves what you've done.</p>
-    <div class="pricing">
+    <figure class="portrait-band beecome-portrait" role="img" aria-label="Stephanie Coombs founder portrait at an executive desk"><figcaption><span class="script">the founder</span><p>Beecome · Proof, not promises</p></figcaption></figure><div class="pricing">
       <div class="price-row">
         <h3>Career Record</h3>
         <p>Your record, owned by you. Upload, discover, confirm. Free — always.</p>
@@ -896,47 +909,41 @@ h2 em,.chapter h3 em,.blush-band .years,blockquote .sig{-webkit-text-fill-color:
     try{ history.replaceState(null,"","#collection"); }catch(e){}
   });
   var status = document.getElementById("filter-status");
-  var cards = Array.prototype.slice.call(document.querySelectorAll("#collection-grid .card"));
+  var grid=document.getElementById("collection-grid");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var label=document.createElement("p"); label.className="featured-label"; label.textContent="Featured three";
+  grid.parentNode.insertBefore(label,grid);
+  var head=document.createElement("div"); head.className="gallery-head";
+  head.innerHTML='<span class="script">scroll for more</span><span>View more samples</span>';
+  var nav=document.createElement("div"); nav.className="gallery-nav";
+  nav.innerHTML='<button type="button" aria-label="Scroll samples back">\u2190</button><button type="button" aria-label="Scroll samples forward">\u2192</button>';
+  head.appendChild(nav);
+  var gallery=document.createElement("div"); gallery.className="scroll-gallery"; gallery.id="scroll-gallery";
+  gallery.setAttribute("aria-label","More executive samples, scroll horizontally");
+  grid.parentNode.insertBefore(head,grid.nextSibling);
+  grid.parentNode.insertBefore(gallery,head.nextSibling);
+  nav.children[0].addEventListener("click",function(){gallery.scrollBy({left:-380,behavior:"smooth"});});
+  nav.children[1].addEventListener("click",function(){gallery.scrollBy({left:380,behavior:"smooth"});});
+  function layout(f,btnText){
+    var matching=cards.filter(function(card){var levels=(card.getAttribute("data-level")||"").split(" ");return f==="all"||levels.indexOf(f)!==-1;});
+    cards.forEach(function(c){c.hidden=true;});
+    matching.slice(0,3).forEach(function(c){c.hidden=false;grid.appendChild(c);});
+    matching.slice(3).forEach(function(c){c.hidden=false;gallery.appendChild(c);});
+    label.textContent = matching.length>3 ? "Featured three" : "Featured";
+    head.style.display = matching.length>3 ? "" : "none";
+    gallery.style.display = matching.length>3 ? "" : "none";
+    gallery.scrollLeft=0;
+    status.textContent = f==="all" ? "Showing all fifteen samples" : "Showing "+matching.length+(matching.length===1?" sample":" samples")+" \u00b7 "+btnText+" \u00b7 pricing stays visible";
+  }
   document.querySelectorAll(".levels button").forEach(function(btn){
     btn.addEventListener("click",function(){
-      var f = btn.getAttribute("data-filter");
-      document.querySelectorAll(".levels button").forEach(function(b){
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      var shown = 0;
-      cards.forEach(function(card){
-        var levels = (card.getAttribute("data-level") || "").split(" ");
-        var show = f === "all" || levels.indexOf(f) !== -1;
-        card.hidden = !show;
-        if(show) shown++;
-      });
-      status.textContent = f === "all"
-        ? "Showing all fifteen samples"
-        : "Showing " + shown + (shown === 1 ? " sample" : " samples") + " · " + btn.textContent + " · pricing stays visible";
+      document.querySelectorAll(".levels button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      layout(btn.getAttribute("data-filter"),btn.textContent);
     });
   });
+  layout("all","All fifteen");
   var m = window.location.hash.match(/^#sample-(\d{2})$/);
   if(m && SAMPLES[m[1]]) openSample(m[1]);
-
-  /* 3 featured + scrolling gallery for the rest */
-  (function(){
-    var grid=document.getElementById("collection-grid"); if(!grid) return;
-    var cards=Array.prototype.slice.call(grid.querySelectorAll(".card"));
-    var label=document.createElement("p"); label.className="featured-label"; label.textContent="Featured three";
-    grid.parentNode.insertBefore(label,grid);
-    var head=document.createElement("div"); head.className="gallery-head";
-    head.innerHTML='<span class="script">scroll for more</span><span>View more samples</span>';
-    var nav=document.createElement("div"); nav.className="gallery-nav";
-    nav.innerHTML='<button type="button" aria-label="Scroll samples back">\u2190</button><button type="button" aria-label="Scroll samples forward">\u2192</button>';
-    head.appendChild(nav);
-    var gallery=document.createElement("div"); gallery.className="scroll-gallery"; gallery.id="scroll-gallery";
-    gallery.setAttribute("aria-label","More executive samples, scroll horizontally");
-    cards.slice(3).forEach(function(c){gallery.appendChild(c);});
-    grid.parentNode.insertBefore(head,grid.nextSibling);
-    grid.parentNode.insertBefore(gallery,head.nextSibling);
-    nav.children[0].addEventListener("click",function(){gallery.scrollBy({left:-380,behavior:"smooth"});});
-    nav.children[1].addEventListener("click",function(){gallery.scrollBy({left:380,behavior:"smooth"});});
-  })();
 })();
 </script>
 
