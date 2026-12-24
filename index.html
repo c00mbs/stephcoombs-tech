@@ -466,6 +466,16 @@ h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E)
 .bee-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-9px;margin-right:.45rem;border:1.5px solid rgba(185,143,69,.8)}
 .logo .bee-mark{width:38px;height:38px;vertical-align:-11px}
 @media(max-width:700px){.ed-photo{margin:2.4rem 0;max-width:100%}}
+
+.reader-doc{margin-top:1.6rem}
+.reader-doc .doc-rule{display:flex;align-items:center;gap:.9rem;margin:0 0 1.2rem;color:#8C6A2F;font:800 .68rem Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.reader-doc .doc-rule:before,.reader-doc .doc-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#C9A45C,transparent)}
+.reader-doc section{margin-bottom:1.35rem}
+.reader-doc h4{font-family:"Playfair Display",serif;font-style:italic;font-size:1.28rem;color:#8A2F4E;margin-bottom:.45rem}
+.reader-doc li{color:var(--ink-soft);font-size:1.02rem;line-height:1.65;margin:0 0 .4rem 1.1rem}
+.reader-doc p{margin-bottom:.6rem}
+.reader-foot{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--hairline);display:flex;gap:.7rem;align-items:center;color:#8C6A2F;font-size:.82rem;letter-spacing:.06em}
+.reader-foot .bee{font-size:1.05rem}
 </style>
 
 </head>
@@ -806,13 +816,15 @@ h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E)
       <p class="kind" id="reader-kind">Executive Resume</p>
       <h3 id="reader-name">Alexandra Reed</h3>
       <p class="who" id="reader-who">VP Business Development · Healthcare Tech</p>
-      <p class="sample-tag" id="reader-tag">Fictional sample · Excerpt</p>
+      <p class="sample-tag" id="reader-tag">Fictional sample · Full sample</p>
     </div>
     <div class="reader-body">
       <p class="headline" id="reader-headline"></p>
       <div id="reader-paras"></div>
       <ul class="proof" id="reader-proof"></ul>
+      <div class="reader-doc" id="reader-doc"></div>
       <p class="note" id="reader-note"></p>
+      <p class="reader-foot"><span class="bee" aria-hidden="true">🐝</span><span>Beecome Co. · Fictional sample — presented the way your record would be. Proof, not promises.</span></p>
       <div class="reader-actions">
         <button class="nav-btn" type="button" id="reader-prev">← Previous</button>
         <button class="nav-btn" type="button" id="reader-next">Next →</button>
@@ -932,6 +944,7 @@ h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E)
       proof:[["FREE","Career Record — yours to keep"],["$85 / $145","Professional Refresh · Leadership"],["$225","Executive Presentation"]],
       note:"Prices, in plain sight."}
   };
+  var DOCS = {"01": [["Executive summary", ["VP Business Development opening enterprise health-system relationships where access, clinical credibility, and commercial patience decide the deal.", "Rebuilt a stalled territory around executive sponsorship and workflow proof — every claim in this résumé traces to a documented outcome."]], ["Selected outcomes", ["$42M qualified pipeline built across 14 health systems in 24 months.", "Enterprise win rate lifted from 18% to 31% by qualifying on workflow pain, not feature lists.", "Nine multi-year platform agreements closed, each with executive sponsor and renewal path named."]], ["How she works", ["Maps the buying committee before the first pitch; no champion, no forecast.", "Brings clinical workflow evidence into commercial conversations.", "Documents wins in her Career Record so the next deal starts from proof."]]], "02": [["The letter", ["Dear Board — operations is where promises meet payroll. You do not need another operator who can describe efficiency; you need one who has protected margin while shelves stayed full and teams stayed staffed.", "I am applying because your next chapter is operational before it is financial — and I know how to make the first pay for the second."]], ["What the record shows", ["Operating margin improved 6.4 points without service erosion.", "98.2% order fill rate held through restructuring.", "$18M working capital released from inventory discipline."]], ["The ask", ["Thirty minutes with the board to walk the first two quarters, plant by plant, in writing."]]], "03": [["The biography", ["James Whitmore built his reputation where industrial services are judged: uptime, safety, and whether the phone gets answered at 2 a.m.", "As president he unified three acquired plants under one operating standard — without flattening the local relationships that kept customers loyal."]], ["The standard", ["One safety language, one maintenance rhythm, one escalation path across all three plants.", "Unplanned downtime reduced 41%; zero lost-time injuries in the final two years.", "Local plant leaders kept authority over customers; the center owned the standard."]], ["In his words", ["“Three plants. One standard. No excuses shipped.”"]]], "04": [["Headline", ["VP Marketing, B2B SaaS — I turn quiet products into market arguments."]], ["About", ["I lead marketing for software that must earn belief before it earns budget. My teams build the proof first — customer evidence, category language, campaigns sales can actually use — then scale what the numbers defend."]], ["Featured proof", ["38% of pipeline sourced by marketing, attributed in CRM.", "Demo conversion up 2.7× after repositioning around customer outcomes.", "14 customer proof stories published with named metrics and consent."]]], "05": [["The philosophy", ["Clarity is a form of respect. People cannot execute what they cannot see, so my first job is to make the decision, the owner, and the evidence visible.", "Disagreement is welcome before the decision; after it, we move as one and document what we learned."]], ["Operating principles", ["Decisions documented with rationale, dissent, and review date.", "No metric without an owner; no owner without authority.", "Bad news travels fast and without punishment."]], ["What teams say", ["“You always know where you stand — and why.”"]]], "06": [["The record", ["Marcus A. Delaney, Chief Supply Chain Officer. Every claim evidenced, every result owned — milestones, metrics, and artifacts in one portable record he controls."]], ["Certified entries", ["Network redesign across 6 distribution centers — Evidence Attached.", "Freight cost per case down 12% over eight quarters — Independently Verified.", "Supplier risk program covering 94% of spend — Confirmed."]], ["Why it matters", ["A résumé asserts. A Career Record shows the chapter, the number, and the label on the evidence — show it or hide it, it is his."]]], "07": [["Strategic priorities", ["Growth without the gamble: specialty lines where underwriting discipline, not market hope, sets the pace."]], ["The three priorities", ["Deepen two specialty niches where loss ratios beat the market by 9 points.", "Reprice or exit the bottom decile of accounts within four quarters.", "Build broker proof packs so distribution sells evidence, not appetite."]], ["Guardrails", ["Combined ratio ceiling stated before growth targets.", "No new line without a named underwriting owner and kill criteria."]]], "08": [["Days 1–30 · Listen and map", ["Walk every shift; map cold-chain handoffs, temperature excursions, and the informal workarounds that keep freight moving.", "Publish the baseline: on-time, excursion rate, labor per case — in writing."]], ["Days 31–60 · Fix the constraint", ["Attack the single largest excursion source; pilot on one lane, measure daily.", "Staffing model rebuilt around peak truth, not average hope."]], ["Days 61–90 · Prove and hand over", ["Results reviewed with the executive team against the day-one baseline.", "Playbook documented so the standard survives the person."]]], "09": [["The board page", ["Walk into the boardroom already believed: the ask, the evidence, and the risk — on one page, before the meeting starts."]], ["What the page carries", ["The decision requested, in one sentence.", "Three proof points with sources named.", "The downside case and the trigger that would change the recommendation."]], ["The close", ["“Approve the pilot, fund the constraint, and judge us on the number we put in writing today.”"]]], "10": [["Before", ["Responsible for operations. Managed team. Improved efficiency. Duties included inventory, staffing, and customer service.", "Same career — illegible. Every verb vague, every result missing."]], ["After", ["Cut shrink from 4.5% to 2.1% across five stores. Lifted inventory accuracy from 88% to 97%. Turnover down 25% with teams up to 60.", "Same career — finally legible. The difference is the proof."]], ["The method", ["Nothing invented. Metrics surfaced from the record, chapters kept, evidence labeled."]]], "11": [["Academic CV", ["Miriam S. Castellan, PhD Sociology. Scholarship sequenced so a committee can follow the argument across a career, not just count lines."]], ["Selected work", ["Peer-reviewed articles grouped by research program, with venue and contribution stated.", "Grants listed with role, amount, and outcome — funded work distinguished from submitted.", "Teaching presented with enrollments, evaluations, and curriculum built."]], ["Service", ["Editorial board service, association leadership, and public scholarship — each dated, each evidenced."]]], "12": [["Research profile", ["Decision Science & AI: better questions before bigger models. Research presented as an evidence trail, not a keyword cloud."]], ["Programs", ["Human judgment under algorithmic advice — where experts override, and when they should.", "Evaluation design for deployed models: conformance, limits, and honest refusal.", "Decision records that let organizations audit why, not just what."]], ["Standards", ["Exact match first. Arithmetic shown. Source named. Limit printed on every answer."]]], "13": [["Director portfolio", ["Maya Thornton, Regional Healthcare — nine sites, one record, no site left guessing."]], ["The portfolio", ["Site scorecards unified: access, quality, staffing, patient experience — same definitions everywhere.", "Two underperforming sites returned to standard within three quarters.", "Float pool built from documented competencies, not availability alone."]], ["Leadership note", ["“A region runs on shared truth. My job is to publish it weekly.”"]]], "14": [["Emerging executive", ["Alina Grant, Insurance Operations — ready before the title arrives. The record already shows the level; the presentation finally matches it."]], ["Evidence", ["Claims cycle time reduced 31% after intake redesign she led.", "24 teammates trained on the new intake; quality score 98% for four straight quarters.", "Promotion case documented milestone by milestone."]], ["Next chapter", ["Operations manager scope, stated plainly, with the proof attached."]]], "15": [["Prices, in plain sight", ["Career Record — free, yours to keep. Professional Refresh $85. Leadership $145. Executive Presentation $225.", "Executive Coaching $250 per session or $1,500 six-session sprint. Corporate Leadership custom from $2,500."]], ["The terms", ["One-time. Nothing renews. No surprises. Price stated before work begins, in writing.", "Start free at beecome.me; upgrade only when the presentation matters."]], ["The promise", ["Proof, not promises — every sample in this collection is fictional, every price on this page is real."]]]};
   var ORDER = Object.keys(SAMPLES);
   var reader = document.getElementById("sample-reader");
   var current = "01";
@@ -941,7 +954,7 @@ h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E)
     document.getElementById("reader-kind").textContent = s.kind;
     document.getElementById("reader-name").textContent = s.name;
     document.getElementById("reader-who").textContent = s.who;
-    document.getElementById("reader-tag").textContent = id === "15" ? "One-time · Nothing renews" : "Fictional sample · Excerpt";
+    document.getElementById("reader-tag").textContent = id === "15" ? "One-time · Nothing renews" : "Fictional sample · Full sample";
     document.getElementById("reader-headline").textContent = s.headline;
     document.getElementById("reader-paras").innerHTML = s.paras.map(function(p){
       var el = document.createElement("p"); el.textContent = p; return el.outerHTML;
@@ -951,6 +964,16 @@ h2 em{background:linear-gradient(115deg,#8C6A2F,#D9BC7A 45%,#F4E3B2 60%,#C14A6E)
       var b = document.createElement("b"); b.textContent = row[0];
       var span = document.createElement("span"); span.textContent = row[1];
       li.appendChild(b); li.appendChild(span); return li.outerHTML;
+    }).join("");
+
+    var docEl=document.getElementById("reader-doc");
+    var secs=DOCS[id]||[];
+    docEl.innerHTML='<p class="doc-rule">The sample</p>'+secs.map(function(sec){
+      var items=sec[1].map(function(line){
+        var li=document.createElement("li"); li.textContent=line; return li.outerHTML;
+      }).join("");
+      var h4=document.createElement("h4"); h4.textContent=sec[0];
+      return '<section>'+h4.outerHTML+'<ul>'+items+'</ul></section>';
     }).join("");
     document.getElementById("reader-note").textContent = s.note;
   }
